@@ -22,7 +22,9 @@
   command: yum module disable -y nodejs
   register: module_disable
   changed_when: "'Nothing to do.' not in module_disable.stdout"
-  when: ansible_facts.distribution_major_version | int >= 8
+  when:
+    - ansible_facts.distribution_major_version | int >= 8
+    - ansible_facts.distribution_major_version | int < 10
 
 - name: Remove AppStream npm before installing NodeSource's bundled npm.
   ansible.builtin.dnf:
